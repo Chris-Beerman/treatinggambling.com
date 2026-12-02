@@ -129,6 +129,8 @@ MAIN = f"""<main id="main">
       <div class="fine">
         <h3>What these are</h3>
         <p>Working tools built on standard CBT and relapse-prevention methods for gambling. They aren&rsquo;t validated instruments, they don&rsquo;t diagnose anything and they don&rsquo;t replace your clinical judgment.</p>
+        <h3>See them in use</h3>
+        <p>The <a href="/next-session/">next-session guides</a> show where each worksheet fits in a hard session.</p>
         <h3>Missing one?</h3>
         <p>If there&rsquo;s a worksheet you wish existed, <a href="mailto:info@treatinggambling.com?subject=Session%20tool%20request">tell me what it is</a>.</p>
         <a class="btn btn-amber btn-block" href="/tools/gambling-session-tools.pdf">Download all four (PDF)</a>
@@ -209,6 +211,10 @@ NAV_RE = re.compile(r'(Course</a>)(<a href="/tools/"[^>]*>Tools</a>)?(<a href="/
 
 
 def add_nav(html, current=False):
+    # Since Dec 2026 the header keeps Session tools inside the "Library" menu, which
+    # _src/next-session/apply_site_links.py maintains. Leave such pages alone.
+    if "<summary>Library</summary>" in html:
+        return html
     link = '<a href="/tools/" aria-current=page>Tools</a>' if current else '<a href="/tools/">Tools</a>'
     out, n = NAV_RE.subn(lambda m: m.group(1) + link + m.group(3), html)
     assert n == 2, f"expected 2 nav menus, found {n}"
