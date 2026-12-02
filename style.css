@@ -337,6 +337,118 @@ p { margin: 0 0 1em; }
   .sheet-notes div { grid-template-columns: 1fr; gap: 2px; }
 }
 
+.hero-actions.after-topics { margin: 32px 0 0; }
+.prose .ev-src { padding-left: 0 !important; }
+
+/* Header: "Who I work with" menu */
+.nav-wide { align-items: center; }
+.nav-drop { position: relative; }
+.nav-drop summary {
+  list-style: none; cursor: pointer; display: flex; align-items: center; gap: 7px;
+  color: var(--sky); padding: 8px 11px; border-radius: 4px; font-size: .95rem; font-weight: 550;
+}
+.nav-drop summary::-webkit-details-marker { display: none; }
+.nav-drop summary::after {
+  content: ""; width: 6px; height: 6px; margin-top: -3px;
+  border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg);
+}
+.nav-drop summary:hover, .nav-drop[open] summary { color: #fff; background: rgba(168,203,221,.1); }
+.nav-drop.has-current summary { color: var(--amber); }
+.nav-drop .drop {
+  position: absolute; left: 0; top: calc(100% + 10px); z-index: 20;
+  display: flex; flex-direction: column; gap: 2px; min-width: 240px; padding: 8px;
+  background: var(--deeper); border: 1px solid rgba(168,203,221,.2); border-radius: var(--r);
+  box-shadow: 0 18px 40px rgba(5, 18, 26, .45);
+}
+
+/* What works: the evidence meter, three bulbs like the mark */
+.meter {
+  display: inline-grid; grid-auto-flow: column; gap: 4px; flex: none;
+  padding: 6px 7px; border-radius: 4px; background: var(--deeper); vertical-align: middle;
+}
+.meter i { width: 9px; height: 9px; border-radius: 2px; background: rgba(168,203,221,.28); }
+.meter i.on { background: var(--amber); box-shadow: 0 0 8px rgba(242,179,61,.45); }
+
+/* What works: the standings board */
+.standings { padding-bottom: 8px; }
+.stand { list-style: none; margin: 0; padding: 0; }
+.stand li { border-top: 1px solid rgba(168,203,221,.14); }
+.stand a {
+  display: grid; grid-template-columns: 1fr auto 7.6em; gap: 12px; align-items: center;
+  padding: 11px 6px; color: #E6EFF3; text-decoration: none;
+  font-weight: 600; font-size: .95rem; line-height: 1.25;
+}
+.stand a:hover { background: rgba(168,203,221,.07); color: #fff; }
+.stand .meter { padding: 0; background: none; }
+.stand-v { color: var(--sky); font-size: .82rem; font-weight: 500; }
+
+.key { padding: 64px 0 24px; }
+.key-list {
+  list-style: none; padding: 0; margin: 24px 0 0;
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 40px; border-top: 2px solid var(--ink);
+}
+.key-list li { padding: 22px 0 6px; }
+.key-list h3 { font-size: 1.15rem; margin: 12px 0 .35em; }
+.key-list p { margin: 0; color: var(--muted); }
+.key-note { color: var(--muted); max-width: 66ch; margin: 22px 0 0; font-size: .97rem; }
+
+/* What works: one entry per treatment */
+.evidence { padding: 40px 0 72px; }
+.ev {
+  display: grid; grid-template-columns: minmax(230px, .8fr) 2fr; gap: 16px 56px;
+  padding: 44px 0; border-top: 1px solid var(--line); scroll-margin-top: 12px;
+}
+.ev:first-child { border-top: 2px solid var(--ink); }
+.ev-head { position: sticky; top: 20px; align-self: start; }
+.ev-head h2 { font-size: clamp(1.4rem, 2.3vw, 1.85rem); font-weight: 800; font-variation-settings: "wdth" 112; letter-spacing: -0.01em; margin-bottom: .55em; }
+.ev-rating { display: flex; align-items: center; gap: 10px; margin: 0; font-weight: 700; }
+.ev-body { max-width: 66ch; }
+.ev-line { font-size: 1.2rem; line-height: 1.45; font-weight: 600; margin: 0 0 1.1em; }
+.ev-body h3 { font-size: 1.05rem; margin: 1.5em 0 .5em; }
+.ev-body ul { padding-left: 1.2em; margin: 0 0 1em; }
+.ev-body li { margin-bottom: .5em; }
+.ev-body li::marker { color: var(--lake); }
+.ev-src { list-style: none; padding: 14px 0 0 !important; margin: 1.4em 0 0 !important; border-top: 1px solid var(--line); font-size: .88rem; color: var(--muted); }
+.ev-src li { margin-bottom: .3em; }
+
+/* What works: four readouts */
+.readouts { background: var(--deep); color: #fff; padding: 72px 0; }
+.readouts .sec-title { max-width: 22ch; }
+.ro-list { list-style: none; padding: 0; margin: 32px 0 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px; }
+.ro-list li { border-top: 1px solid rgba(168,203,221,.25); padding-top: 18px; }
+.ro-n {
+  margin: 0 0 10px; font-weight: 900; font-variation-settings: var(--narrow); font-size: clamp(3rem, 5vw, 4.2rem); line-height: .9;
+  color: var(--amber); text-shadow: 0 0 24px rgba(242,179,61,.35);
+}
+.ro-t { margin: 0; color: #E6EFF3; font-size: .97rem; }
+.ro-t a { color: var(--sky); }
+.ro-t a:hover { color: #fff; }
+
+/* Home: evidence band */
+.evt {
+  background: radial-gradient(900px 400px at 10% 100%, rgba(62,124,166,.3), transparent 60%), var(--deep);
+  color: #fff; padding: 80px 0;
+}
+.evt-grid { display: grid; grid-template-columns: 1fr 1.1fr; gap: 56px; align-items: center; }
+.evt .sec-lede { color: var(--sky); margin-bottom: 1.6em; }
+
+@media (max-width: 900px) {
+  .key-list { grid-template-columns: 1fr; }
+  .ev { grid-template-columns: 1fr; padding: 36px 0; }
+  .ev-head { position: static; }
+  .ro-list { grid-template-columns: 1fr 1fr; }
+  .evt-grid { grid-template-columns: 1fr; gap: 36px; }
+  .evt { padding: 56px 0; }
+}
+@media (max-width: 520px) {
+  .stand a { grid-template-columns: 1fr auto; gap: 2px 12px; }
+  .stand-name { grid-column: 1; }
+  .stand-v { grid-column: 1; grid-row: 2; }
+  .stand .meter { grid-column: 2; grid-row: 1 / span 2; }
+  .ro-list { gap: 24px 20px; }
+  .readouts { padding: 56px 0; }
+}
+
 /* Footer */
 .site-foot { background: var(--deeper); color: var(--sky); padding: 56px 0 28px; font-size: .95rem; }
 .site-foot a { color: #fff; }

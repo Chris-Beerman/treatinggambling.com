@@ -1,3 +1,21 @@
+// Header menus: close on an outside click or Escape.
+(function () {
+  var menus = Array.prototype.slice.call(document.querySelectorAll("details.nav-drop, details.nav-small"));
+  if (!menus.length) return;
+  document.addEventListener("click", function (e) {
+    menus.forEach(function (m) { if (m.open && !m.contains(e.target)) m.open = false; });
+  });
+  document.addEventListener("keydown", function (e) {
+    if (e.key !== "Escape") return;
+    menus.forEach(function (m) {
+      if (!m.open) return;
+      m.open = false;
+      var s = m.querySelector("summary");
+      if (s) s.focus();
+    });
+  });
+})();
+
 // The criteria board: one page-load sequence lights the sample case, then visitors can toggle tiles.
 (function () {
   var board = document.getElementById("board");
